@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What's The Problem? – Zusammenfassung</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --farbe-hintergrund: #F2ECE4;
+    --farbe-karte:       #FFFFFF;
+    --farbe-dunkel:      #26201B;
+    --farbe-akzent:      #A07D52;
+    --farbe-text:        #26201B;
+    --farbe-text-grau:   #6B6259;
+
+    --schrift-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+    --schrift-sans:  'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+    --radius:   18px;
+    --schatten: 0 10px 30px rgba(38, 32, 27, 0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--farbe-hintergrund);
+    color: var(--farbe-text);
+    font-family: var(--schrift-sans);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    padding: 64px 40px;
+  }
+
+  .seite { max-width: 1000px; margin: 0 auto; }
+
+  /* ---------- Kopf ---------- */
+  .label {
+    font-family: var(--schrift-sans);
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--farbe-text-grau);
+    margin-bottom: 28px;
+  }
+
+  .ueberschrift {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 24px;
+  }
+  .ueberschrift::before {
+    content: "";
+    width: 6px;
+    align-self: stretch;
+    min-height: 56px;
+    background: var(--farbe-akzent);
+    border-radius: 3px;
+  }
+  .ueberschrift h1 {
+    font-family: var(--schrift-serif);
+    font-weight: 800;
+    font-size: 52px;
+    line-height: 1.05;
+    color: var(--farbe-dunkel);
+  }
+
+  .meta {
+    color: var(--farbe-text-grau);
+    font-size: 16px;
+    margin: 0 0 8px 30px;
+  }
+  .meta a { color: var(--farbe-akzent); text-decoration: none; }
+  .meta a:hover { text-decoration: underline; }
+
+  .intro {
+    font-size: 19px;
+    color: var(--farbe-text);
+    margin: 40px 0 8px;
+    max-width: 820px;
+  }
+
+  /* ---------- Eingebettetes Video ---------- */
+  .video-wrap {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%; /* 16:9 */
+    margin: 40px 0 8px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--schatten);
+    background: #000;
+  }
+  .video-wrap iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: 0;
+  }
+
+  /* ---------- Abschnitte ---------- */
+  section { margin-top: 64px; }
+
+  h2 {
+    font-family: var(--schrift-serif);
+    font-weight: 700;
+    font-size: 32px;
+    color: var(--farbe-dunkel);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  h2 .step {
+    font-family: var(--schrift-sans);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: 2px;
+    color: var(--farbe-akzent);
+  }
+
+  p { margin-bottom: 16px; font-size: 17px; }
+  p .stark { color: var(--farbe-dunkel); font-weight: 600; }
+
+  /* ---------- Bild mit Bildunterschrift ---------- */
+  figure {
+    background: var(--farbe-karte);
+    border-radius: var(--radius);
+    box-shadow: var(--schatten);
+    padding: 16px;
+    margin: 32px 0;
+    overflow: hidden;
+  }
+  figure img {
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+    background: #000;
+  }
+  figcaption {
+    font-size: 14px;
+    color: var(--farbe-text-grau);
+    padding: 14px 8px 4px;
+    text-align: center;
+    font-style: italic;
+  }
+
+  /* ---------- Aufzählung ---------- */
+  ul.merkmale {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+    margin: 24px 0;
+  }
+  ul.merkmale li {
+    background: var(--farbe-karte);
+    border-radius: 14px;
+    box-shadow: var(--schatten);
+    padding: 18px 20px;
+    font-size: 16px;
+  }
+  ul.merkmale li b { color: var(--farbe-akzent); display: block; margin-bottom: 2px; }
+
+  /* ---------- dunkle Hervorhebungs-Karte ---------- */
+  .karte-dunkel {
+    background: var(--farbe-dunkel);
+    color: #C9C0B5;
+    border-radius: var(--radius);
+    padding: 32px 36px;
+    margin: 32px 0;
+    box-shadow: var(--schatten);
+  }
+  .karte-dunkel h3 {
+    font-family: var(--schrift-serif);
+    color: #fff;
+    font-size: 24px;
+    margin-bottom: 10px;
+  }
+  .karte-dunkel p { color: #C9C0B5; margin-bottom: 0; }
+
+  /* ---------- Folgekette ---------- */
+  ol.kette {
+    margin: 20px 0 8px 22px;
+    font-size: 17px;
+  }
+  ol.kette li { margin-bottom: 10px; }
+
+  /* ---------- Schluss-Zitat ---------- */
+  .zitat {
+    font-family: var(--schrift-serif);
+    font-style: italic;
+    font-size: 26px;
+    color: var(--farbe-akzent);
+    text-align: center;
+    margin: 56px auto 8px;
+    max-width: 760px;
+    line-height: 1.4;
+  }
+  .quelle {
+    text-align: center;
+    font-size: 14px;
+    color: var(--farbe-text-grau);
+    margin-top: 12px;
+  }
+  .trenner {
+    border: none;
+    border-top: 1px solid rgba(38,32,27,0.12);
+    margin: 56px 0;
+  }
+  footer {
+    text-align: center;
+    color: var(--farbe-text-grau);
+    font-size: 14px;
+    margin-top: 64px;
+  }
+  footer a { color: var(--farbe-akzent); text-decoration: none; }
+</style>
+</head>
+<body>
+  <div class="seite">
+
+    <div class="label">Video-Zusammenfassung · Geld &amp; Wirtschaft</div>
+
+    <div class="ueberschrift">
+      <h1>What's The Problem?</h1>
+    </div>
+    <p class="meta">Ein Vortrag von <strong>Joe Bryan</strong> (Physik, Oxford · ein Jahrzehnt im Investment-Banking) &nbsp;·&nbsp; Länge 39:36 &nbsp;·&nbsp; <a href="https://youtu.be/YtFOxNbmD38" target="_blank">zum Originalvideo&nbsp;↗</a></p>
+
+    <p class="intro">
+      Joe Bryan erklärt in einer einzigen großen Geschichte, warum so viele Probleme unserer Zeit –
+      steigende Lebenshaltungskosten, Vermögensungleichheit, Gesundheitskrisen, sinkende Geburtenraten –
+      nicht voneinander unabhängig sind, sondern eine gemeinsame Wurzel haben: <span class="stark">die Qualität unseres Geldes</span>.
+      Sein Versprechen: Wer das Problem einmal sieht, kann es nicht mehr „ungesehen" machen.
+    </p>
+
+    <div class="video-wrap">
+      <iframe src="https://www.youtube-nocookie.com/embed/YtFOxNbmD38"
+              title="What's The Problem? – Joe Bryan"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen></iframe>
+    </div>
+
+    <figure>
+      <img src="bilder/01-kettenreaktion.png" alt="Diagramm: Wie der große rote Knopf die ganze Gesellschaft beeinflusst">
+      <figcaption>Der Kern des Vortrags auf einen Blick: Vom „großen roten Knopf" (Geld drucken) über die Währungsentwertung bis hin zu Gesundheitskrise, Vermögensungleichheit, Zerfall der Kernfamilie und einem immer größeren Staat.</figcaption>
+    </figure>
+
+    <!-- ============================================================= -->
+    <section>
+      <h2><span class="step">Teil 1</span>Das Unbehagen – und die eine gemeinsame Ursache</h2>
+      <p>
+        Bryan beginnt mit einem Gefühl, das viele teilen: Das Leben wird eher schwerer als leichter, die Dinge bewegen sich
+        nicht in die richtige Richtung. Auf einer einzigen Folie sammelt er die Symptome – von der Lebenshaltungskosten-Krise
+        über Vermögensungleichheit und den Zerfall der Familie bis zu Suchterkrankungen und politischer Instabilität.
+      </p>
+      <p>
+        Seine zentrale These: All diese scheinbar zusammenhanglosen Probleme haben <span class="stark">eine</span> Hauptursache –
+        die schleichende Entwertung unseres Geldes.
+      </p>
+      <figure>
+        <img src="bilder/02-probleme.jpg" alt="Folie mit einer Liste vieler gesellschaftlicher Probleme">
+        <figcaption>„Too many…" – die Symptome, die Bryan auf eine gemeinsame Ursache zurückführt.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============================================================= -->
+    <section>
+      <h2><span class="step">Teil 2</span>Die Insel-Geschichte: Was ist „perfektes Geld"?</h2>
+      <p>
+        Um das Problem greifbar zu machen, erzählt Bryan eine Parabel: Hunderte kluge Menschen stranden nach einem Schiffbruch
+        auf einer reichen, aber völlig abgeschnittenen Insel. Sie müssen die Gesellschaft neu aufbauen – und einigen sich zuerst
+        darauf, was sie als Geld verwenden. Da sie alles erschaffen können, erschaffen sie nicht nur gutes, sondern
+        <span class="stark">perfektes Geld</span> mit sieben Eigenschaften:
+      </p>
+      <ul class="merkmale">
+        <li><b>Knapp</b>Die Menge ist für immer festgelegt – niemand kann heimlich mehr erzeugen.</li>
+        <li><b>Überprüfbar</b>Jeder kann jederzeit kostenlos kontrollieren, dass nichts dazukommt.</li>
+        <li><b>Transportierbar</b>Mühelos und nahezu kostenlos zu bewegen und zu lagern.</li>
+        <li><b>Teilbar</b>Beliebig fein aufteilbar.</li>
+        <li><b>Haltbar</b>Es verdirbt nicht und besteht für immer.</li>
+        <li><b>Gleichwertig (fungibel)</b>Jedes Stück ist wie jedes andere.</li>
+        <li><b>Akzeptiert &amp; zensurresistent</b>Jeder kann senden und empfangen – niemand kann es einem wegnehmen.</li>
+      </ul>
+      <figure>
+        <img src="bilder/03-perfektes-geld.jpg" alt="Folie mit den sieben Eigenschaften perfekten Geldes">
+        <figcaption>Die sieben Eigenschaften „perfekten Geldes" – das Fundament der ganzen Argumentation.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============================================================= -->
+    <section>
+      <h2><span class="step">Teil 3</span>Die Uneinigkeit: der „große rote Knopf"</h2>
+      <p>
+        Auf der Insel entsteht ein Streit zwischen zwei Anführern. <span class="stark">Satoshi</span> sagt: Diese Eigenschaften
+        gelten heute, morgen und für immer – also schreiben wir sie fest, sie dürfen nie geändert werden.
+        <span class="stark">Fiello</span> hält dagegen: Was, wenn es einen Notfall gibt? Wir sollten einen
+        „großen roten Knopf" haben, mit dem man im Ernstfall eine Eigenschaft ändern kann – natürlich nur zur Sicherheit.
+      </p>
+      <p>
+        Der Streit ist unlösbar. Also bauen sie eine riesige Mauer quer über die Insel. Auf der einen Seite gilt der
+        <span class="stark">Satoshi</span> – perfektes Geld, immer. Auf der anderen der <span class="stark">Fiello</span> –
+        perfektes Geld, aber mit der Option, es zu ändern.
+      </p>
+      <figure>
+        <img src="bilder/04-uneinigkeit.jpg" alt="Folie: Die Uneinigkeit zwischen Satoshi und Fiello">
+        <figcaption>Zwei Philosophien, eine Mauer: festes Geld (Satoshi) gegen veränderbares Geld (Fiello).</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============================================================= -->
+    <section>
+      <h2><span class="step">Teil 4</span>Der freie Markt mit perfektem Geld</h2>
+      <p>
+        Anfangs ist jeder Selbstversorger. Doch schnell entdecken die Menschen die Arbeitsteilung: Der Holzfäller fällt nur
+        noch Holz, wird darin immer besser – die Menge steigt, der Preis fällt, die Qualität steigt. Weil er andere Güter
+        braucht, handelt er. Überschüsse verleiht er, etwa an den Fischer für ein Boot. So treibt freier Wettbewerb mit
+        festem Geld die Preise dauerhaft nach unten und die Qualität nach oben.
+      </p>
+      <figure>
+        <img src="bilder/05-freier-markt.jpg" alt="Folie: Ein freier Markt mit perfektem Geld">
+        <figcaption>Von Selbstversorgung über Spezialisierung und Wettbewerb zu Innovation und Investition.</figcaption>
+      </figure>
+      <p>
+        Die Folge: Die <span class="stark">Kaufkraft des Geldes steigt</span> – um etwa 3 % pro Jahr. Güter sind morgen
+        billiger als heute. Das Leben wird für alle günstiger, nicht nur für die Produktivsten. Das Geld selbst wird mit der
+        Zeit wertvoller.
+      </p>
+      <figure>
+        <img src="bilder/06-preise-runter.jpg" alt="Folie: Preise runter, Qualität rauf – Kaufkraft +3% pro Jahr">
+        <figcaption>Auf beiden Seiten gleich: rund +3 % Kaufkraft pro Jahr – das Geld wird mehr wert.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============================================================= -->
+    <section>
+      <h2><span class="step">Teil 5</span>Der Knopf wird gedrückt – und alles ändert sich</h2>
+      <p>
+        Beide Seiten wählen Regierungen. Jede Regierung gerät irgendwann in ein Defizit. Satoshis Regierung hat nur zwei
+        Optionen: Steuern erhöhen oder Ausgaben kürzen – das kostet sie die Wiederwahl, aber das System bleibt gesund.
+        Fiellos Regierung hat eine dritte Option: den <span class="stark">großen roten Knopf</span> drücken und Geld drucken.
+        Sie wird wiedergewählt – scheinbar ohne Kosten.
+      </p>
+      <div class="karte-dunkel">
+        <h3>Das Geheimnis hinter „kostenlosem" Geld</h3>
+        <p>
+          Der Knopf erhöht die Geldmenge über Nacht – aber nicht die Menge an Gütern. Mehr Geld jagt dieselben Güter.
+          Daraus entstehen drei Wirkungen, die Bryan zur Wurzel fast aller Probleme erklärt:
+          <strong style="color:#fff">verzerrte Preissignale</strong>,
+          <strong style="color:#fff">steigende Kosten für Unternehmen</strong> und
+          <strong style="color:#fff">Vermögenspreis-Inflation</strong>.
+        </p>
+      </div>
+      <figure>
+        <img src="bilder/07-gelddrucker.jpg" alt="Folie: Money Printer goes brrr – Kaufkraftverlust von 7% pro Jahr">
+        <figcaption>Statt +3 % Kaufkraft nun –7 % pro Jahr: Das Gelddrucken zerstört den Wert des Geldes.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============================================================= -->
+    <section>
+      <h2><span class="step">Teil 6</span>Die Kettenreaktion durch die Gesellschaft</h2>
+      <p>
+        Bryan zeigt Schritt für Schritt, wie sich das gedruckte Geld durch die ganze Gesellschaft frisst:
+      </p>
+      <ol class="kette">
+        <li><span class="stark">Verzerrte Preise:</span> Geld fließt zuerst zu staatsnahen Firmen – Kapital und kluge Köpfe werden in die falschen Bereiche gelenkt.</li>
+        <li><span class="stark">Höhere Kosten:</span> Unternehmen reagieren mit Preiserhöhungen, kleineren Packungen, Entlassungen oder schlechteren Zutaten – daraus folgen Verbraucher-Inflation, Arbeitslosigkeit und eine Gesundheitskrise (Übergewicht).</li>
+        <li><span class="stark">Vermögensblase:</span> Aktien und Immobilien steigen, weil mehr Geld da ist. Wer besitzt, gewinnt; wer nicht besitzt, verliert – Ungleichheit und Obdachlosigkeit nehmen zu.</li>
+        <li><span class="stark">Familie unter Druck:</span> Häuser werden unbezahlbar, beide Eltern müssen arbeiten, weniger Zeit, weniger Kinder – sinkende Geburtenraten.</li>
+        <li><span class="stark">Immer größere Krisen:</span> Jede Krise zwingt den Staat, den Knopf erneut zu drücken – der Staat wächst, „parasitäre" Branchen (Big Pharma, Big Food, Rüstung, Wall Street) docken an, Medien werden vereinnahmt, „ewige Kriege" entstehen.</li>
+      </ol>
+      <figure>
+        <img src="bilder/08-schulden-1971.jpg" alt="Chart: Geldmenge und Staatsschulden der USA seit 1971">
+        <figcaption>Realität statt Parabel: Seit 1971 (Ende des Goldstandards) explodieren Geldmenge und US-Staatsschulden.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============================================================= -->
+    <section>
+      <h2><span class="step">Teil 7</span>Wohin es führt – und wer verliert</h2>
+      <p>
+        Auf Fiellos Seite verliert das Geld nun rund 7 % Kaufkraft pro Jahr. Die Armen mit festen Löhnen werden Jahr für Jahr
+        ärmer; die Mittelschicht wird zur „neuen Armut"; selbst die Wohlhabenden erleben „den Tod durch tausend Schnitte" –
+        ihre Vermögenszahl steigt, ihre echte Kaufkraft sinkt. Nur die politisch Vernetzten gewinnen. Bryan nennt es
+        <span class="stark">„industrialisierten Diebstahl"</span>.
+      </p>
+      <p>
+        Als die Mauer Risse bekommt, fliehen Menschen und Kapital zum unverfälschten Geld. Fiellos Antwort: noch mehr
+        Eingriffe – das Geld muss bei Banken liegen, jede Transaktion wird überwacht, schließlich drohen Kapitalkontrollen
+        und sogar Enteignungen (wie 2013 in Zypern oder 1933 beim US-Goldverbot).
+      </p>
+    </section>
+
+    <!-- ============================================================= -->
+    <section>
+      <h2><span class="step">Teil 8</span>Die Enthüllung &amp; die Lösung</h2>
+      <p>
+        Dann der Aha-Moment: Der <span class="stark">US-Dollar ist eine besonders schlechte Version des Fiello-Geldes</span>.
+        Er ist bei denselben zwei Punkten verdorben – und bei den anderen fünf Eigenschaften oft sogar schlechter
+        (digitale Programmierbarkeit/CBDCs, kein Sparen außerhalb der Banken, begrenzte Teilbarkeit). Andere Währungen sind
+        gegen den Dollar in zehn Jahren teils stark gefallen oder ganz verschwunden.
+      </p>
+      <figure>
+        <img src="bilder/09-vergleich-dollar.jpg" alt="Vergleichstabelle: Satoshis vs Fiatellos vs US-Dollar">
+        <figcaption>Die sieben Eigenschaften im Vergleich: Satoshi (grün) gegen Fiello und US-Dollar (rot/gelb).</figcaption>
+      </figure>
+      <p>
+        Bryans Schlussfolgerung mit dem Ökonomen <span class="stark">F. A. Hayek</span>: Gutes Geld bekommen wir erst zurück,
+        wenn wir es dem Staat aus der Hand nehmen – die <span class="stark">Trennung von Geld und Staat</span>. Der Staat darf
+        keinen „großen roten Knopf" mehr haben.
+      </p>
+      <figure>
+        <img src="bilder/10-bitcoin.jpg" alt="Folie: Die Lösung ist Bitcoin">
+        <figcaption>Die Lösung laut Bryan: Bitcoin. 1 Bitcoin = 100 Millionen Satoshis – die „Satoshis" der Parabel sind real.</figcaption>
+      </figure>
+      <p>
+        Der „Satoshi" der Geschichte ist also real: <span class="stark">Bitcoin</span>. Bryan betont, sein Projekt sei
+        gemeinnützig, nicht kommerziell – man solle nicht ihm glauben, sondern selbst nachprüfen
+        („Don't trust, verify").
+      </p>
+    </section>
+
+    <hr class="trenner">
+
+    <p class="zitat">„Wenn wir das Geld reparieren, reparieren wir die Welt."</p>
+    <p class="quelle">— Joe Bryan, „What's The Problem?"</p>
+
+    <footer>
+      Zusammenfassung erstellt aus dem Video <a href="https://youtu.be/YtFOxNbmD38" target="_blank">„What's The Problem?" von Joe Bryan</a>.<br>
+      Grafiken: Standbilder aus dem Originalvideo, eingebunden zu Zusammenfassungs- und Bildungszwecken.
+    </footer>
+
+  </div>
+</body>
+</html>
